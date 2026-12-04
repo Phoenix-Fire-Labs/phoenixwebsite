@@ -66,7 +66,7 @@
 
     *, *::before, *::after { box-sizing: border-box; }
     * { margin: 0; }
-    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scrollbar-color: #4a4e55 var(--bg); }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scrollbar-color: #6b6f76 var(--bg); }
     body {
       background: var(--bg);
       color: var(--ink);
@@ -186,7 +186,6 @@
     .req-quote { grid-area: quote; margin-top: 0.375rem; padding-left: 0.625rem; border-left: 1px solid #6b6f76; color: var(--muted); } /* taste-skill-ignore: inside a data-ui fragment or form field */
     .req:not(.is-closed) .req-quote { display: none; }
     .req-actions { grid-area: actions; justify-self: end; display: flex; gap: 0.375rem; margin-top: 0.25rem; }
-    .req-actions button { min-height: 2.25rem; }
     .req.is-closed .req-actions, .req.is-declined .req-actions, .req.is-acked .req-actions { display: none; }
     .closed-head { margin: 0.875rem 0 0.5rem; color: var(--muted); }
 
@@ -1052,7 +1051,7 @@
         }
         fit();
         // The clicked button goes away with its state, so put focus somewhere visible.
-        const target = r.offsetParent ? r : (board.querySelector('#reqs .req:not(.is-cut):not(.is-pending) .req-actions button') || toggle);
+        const target = r.offsetParent ? r : ([...board.querySelectorAll('#reqs .req-actions button')].find((b) => b.offsetParent) || toggle);
         if (target === r) r.tabIndex = -1;
         target.focus({ preventScroll: true });
       });
@@ -1087,6 +1086,11 @@
     const waves = document.querySelectorAll('[data-wave], [data-wave-copy]');
     const playButtons = document.querySelectorAll('[data-play]');
     const paint = (p) => waves.forEach((w) => [...w.children].forEach((s, i, all) => s.classList.toggle('is-played', i / all.length < p)));
+    const stopAudio = () => {
+      if (!audio || audio.paused) return;
+      audio.pause(); audio.currentTime = 0; paint(0);
+      playButtons.forEach((x) => (x.textContent = 'Play the call'));
+    };
     playButtons.forEach((b) => b.addEventListener('click', () => {
       if (!audio) {
         audio = new Audio('assets/call-engine-84.mp3');
@@ -1127,6 +1131,7 @@
       const setStep = (name) => {
         if (name === current) return;
         current = name;
+        if (name !== 'heard' && matchMedia('(min-width: 1081px)').matches) stopAudio();
         steps.forEach((s) => s.classList.toggle('is-active', s.dataset.state === name));
         states.forEach((s) => s.classList.toggle('is-on', s.dataset.st === name));
         goButtons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.go === name));
@@ -1176,12 +1181,15 @@
       // Held while the visitor points at or tabs into the list of documents, and while the section is off screen.
       const paper = document.querySelector('.paperwork');
       const list = outputs.querySelector('ul');
-      let pointing = false, offscreen = true;
-      const hold = () => outputs.classList.toggle('is-held', pointing || offscreen);
-      list.addEventListener('pointerenter', () => { pointing = true; hold(); });
-      list.addEventListener('pointerleave', () => { pointing = false; hold(); });
-      list.addEventListener('focusin', () => { pointing = true; hold(); });
-      list.addEventListener('focusout', () => { pointing = false; hold(); });
+      let pointer = false, focused = false, offscreen = true;
+      const hold = () => outputs.classList.toggle('is-held', pointer || focused || offscreen);
+      list.addEventListener('pointerenter', () => { pointer = true; hold(); });
+      list.addEventListener('pointerleave', () => { pointer = false; hold(); });
+      list.addEventListener('focusin', () => { focused = true; hold(); });
+      list.addEventListener('focusout', (e) => { focused = list.contains(e.relatedTarget); hold(); });
+      // Playing the call or tabbing into a document means someone is using it: stop turning for good.
+      const stage = document.querySelector('.sheet-stage');
+      ['pointerdown', 'focusin'].forEach((type) => stage.addEventListener(type, stopCycle));
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(([e]) => {
           offscreen = !e.isIntersecting;
