@@ -1,473 +1,208 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Phoenix Fire Labs | Private Preview</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phoenix Fire Labs | Private preview</title>
+  <meta name="description" content="Phoenix Fire Labs builds Mockingbird, radio intelligence for wildfire incident command. This site is in private preview.">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#18191b">
+
+  <!-- Link previews land here first (the site redirects to this page), so the card lives on the gate too. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Phoenix Fire Labs">
+  <meta property="og:url" content="https://www.phoenixfirelabs.com/">
+  <meta property="og:title" content="Mockingbird by Phoenix Fire Labs">
+  <meta property="og:description" content="Wildfire radio, kept in order. Mockingbird pins every spoken request and keeps it open until command answers it on the air.">
+  <meta property="og:image" content="https://www.phoenixfirelabs.com/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mockingbird by Phoenix Fire Labs">
+  <meta name="twitter:description" content="Wildfire radio, kept in order. Mockingbird pins every spoken request and keeps it open until command answers it on the air.">
+  <meta name="twitter:image" content="https://www.phoenixfirelabs.com/twitter-image.jpg">
+
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/apple-touch-icon.png" type="image/png" sizes="180x180">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Figtree:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
+  <script>document.documentElement.className = 'js';</script>
   <style>
-    /* ─── Tokens ─── */
     :root {
-      --bg: #f6f3ed;
-      --bg-alt: #edeae2;
-      --text: #1a1815;
-      --text-mid: #3d3833;
-      --text-secondary: #5c5651;
-      --text-tertiary: #9c968f;
-      --accent: #a0440d;
-      --accent-warm: #c67b2e;
-      --accent-faint: rgba(160, 68, 13, 0.12);
-      --rule: #dad6cd;
+      --bg: #18191b;
+      --surface: #222427;
+      --ink: #eff0f1;
+      --muted: #a3a6ab;
+      --accent: #f46404;
+      --accent-ink: #18191b;
+      --field: #eff0f1;
+      --field-ink: #18191b;
+      --field-muted: #55585e;
+      --error: #ff8a7e;
 
-      --font-display: 'Fraunces', 'Georgia', serif;
-      --font-body: 'Figtree', system-ui, sans-serif;
-
-      --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+      --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --step-display: clamp(2.75rem, 0.5rem + 5.2vw, 5.75rem);
+      --margin: clamp(1.25rem, 2.6vw, 2.5rem);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html {
-      font-size: 16px;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-body);
-      font-weight: 400;
-      line-height: 1.6;
-      overflow-x: hidden;
+      min-height: 100svh; display: flex; flex-direction: column;
+      background: var(--bg); color: var(--ink);
+      font-family: 'Switzer', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: var(--step-body); line-height: 1.5; letter-spacing: -0.005em;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    button, input { font: inherit; color: inherit; letter-spacing: inherit; }
+    a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+
+    .top { border-top: 6px solid var(--accent); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 5rem; padding-inline: var(--margin); }
+    .brand img { height: 32px; width: auto; }
+    .top a.mail { font-size: var(--step-small); text-decoration: none; padding-block: 0.75rem; }
+    .top a.mail:hover { color: var(--accent); }
+
+    .gate { flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5rem; align-items: stretch; padding-inline: var(--margin); padding-bottom: var(--margin); }
+    .gate-copy { grid-column: 1 / span 5; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(2.5rem, 8vh, 6rem); }
+    .gate h1 { font-size: var(--step-display); font-weight: 600; line-height: 0.95; letter-spacing: -0.04em; margin-bottom: 1.75rem; text-wrap: balance; }
+    .gate-lede { max-width: 30em; margin-bottom: 2.5rem; text-wrap: pretty; }
+
+    .gate form { max-width: 28rem; }
+    .gate label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+    .field { display: flex; }
+    .field input {
+      flex: 1; min-width: 0; height: 3.5rem; padding: 0 1rem;
+      background: var(--field); color: var(--field-ink); border: 0;
+    }
+    .field input:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent); } /* taste-skill-ignore: form field focus and error ring */
+    .field input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--error); } /* taste-skill-ignore: form field focus and error ring */
+    .field button {
+      height: 3.5rem; padding: 0 1.5rem; border: 0; cursor: pointer;
+      background: var(--accent); color: var(--accent-ink); font-weight: 600;
+      transition: background-color 160ms ease, transform 140ms var(--ease-out);
+    }
+    .field button:hover { background: #ff7a1f; }
+    .field button:active { transform: scale(0.98); }
+    .error { margin-top: 0.75rem; color: var(--error); }
+    .ask { margin-top: 2rem; color: var(--muted); font-size: var(--step-small); }
+    .ask a { color: var(--ink); }
+    .ask a:hover { color: var(--accent); }
+
+    .gate-photo { grid-column: 7 / -1; display: flex; flex-direction: column; min-height: 0; }
+    .frames { position: relative; flex: 1; min-height: 22rem; overflow: hidden; background: var(--surface); }
+    .frames img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.6s ease; }
+    .frames img.is-on, .no-js .frames img:first-child { opacity: 1; }
+    .gate-photo figcaption { margin-top: 0.75rem; color: var(--muted); font-size: var(--step-small); min-height: 2.8em; }
+
+    .foot { padding: 0 var(--margin) 1.875rem; color: var(--muted); font-size: var(--step-small); }
+
+    /* The photograph lifts slightly under the pointer. */
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .frames { transition: transform 320ms var(--ease-out), box-shadow 320ms var(--ease-out); }
+      .frames:hover { transform: translateY(-6px); box-shadow: 0 22px 40px -22px rgba(0, 0, 0, 0.7); } /* taste-skill-ignore: hover-only lift, requested by the client */
     }
 
-    /* ─── Header ─── */
-    .site-header {
-      padding: clamp(0.625rem, 1.2vw, 0.875rem) clamp(1.5rem, 5vw, 4rem);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--bg);
-      border-bottom: 1px solid var(--rule);
+    @media (prefers-reduced-motion: no-preference) {
+      .js [data-rise] { opacity: 0; transform: translateY(18px); animation: rise 800ms var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 90ms + 150ms); }
+      .js .gate-photo[data-rise] { transform: scale(0.985); }
+      @keyframes rise { to { opacity: 1; transform: none; } }
+      .frames img.is-on { animation: drift 9s linear both; }
+      @keyframes drift { from { transform: scale(1.06); } to { transform: scale(1); } }
     }
 
-    .logo {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      text-decoration: none;
-      gap: 1px;
-    }
-
-    .logo-img { height: 44px; width: auto; display: block; }
-
-    .logo-sub {
-      font-size: 0.5625rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-tertiary);
-      margin-left: -0.06em;
-    }
-
-    .header-link {
-      font-size: 0.8125rem;
-      color: var(--text-secondary);
-      text-decoration: none;
-      letter-spacing: 0.02em;
-      transition: color 200ms;
-    }
-    .header-link:hover { color: var(--accent); }
-
-    /* ─── Hero (reused from homepage) ─── */
-    .hero {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: clamp(2rem, 4vw, 4rem);
-      align-items: center;
-      padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 5vw, 4rem);
-    }
-
-    .hero-eyebrow {
-      font-size: 0.6875rem;
-      font-weight: 550;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1.75rem;
-      opacity: 0;
-      transform: translateY(8px);
-      animation: fadeUp 600ms var(--ease-out-quart) 100ms forwards;
-    }
-
-    .hero-headline {
-      font-family: var(--font-display);
-      font-size: clamp(2.25rem, 4.5vw, 3.75rem);
-      font-weight: 750;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      margin-bottom: clamp(1.5rem, 3vw, 2rem);
-    }
-
-    .hero-headline .line {
-      display: block;
-      overflow: hidden;
-      padding-bottom: 0.12em;
-      margin-bottom: -0.12em;
-    }
-    .hero-headline .line span {
-      display: block;
-      opacity: 0;
-      transform: translateY(105%);
-      animation: revealLine 800ms var(--ease-out-expo) forwards;
-    }
-    .hero-headline .line:nth-child(1) span { animation-delay: 250ms; }
-    .hero-headline .line:nth-child(2) span { animation-delay: 420ms; }
-
-    .hero-sub {
-      font-size: clamp(0.9375rem, 1.4vw, 1.0625rem);
-      line-height: 1.7;
-      color: var(--text-secondary);
-      max-width: 48ch;
-      opacity: 0;
-      transform: translateY(12px);
-      animation: fadeUp 700ms var(--ease-out-quart) 650ms forwards;
-    }
-    .hero-sub a {
-      color: var(--accent);
-      text-decoration: underline;
-      text-decoration-color: var(--accent-faint);
-      text-underline-offset: 2px;
-    }
-    .hero-sub a:hover { color: var(--accent-warm); }
-
-    .hero-vis {
-      justify-self: center;
-      width: 100%;
-      max-width: 480px;
-      opacity: 0;
-      animation: fadeUp 800ms var(--ease-out-quart) 200ms forwards;
-    }
-    .hero-map { width: 100%; height: auto; display: block; }
-    .map-grid { opacity: 0; animation: fadeIn 800ms ease 300ms forwards; }
-    .contour { fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; }
-    .c1 { animation: drawPath 1.6s var(--ease-out-expo) 400ms forwards; }
-    .c2 { animation: drawPath 1.4s var(--ease-out-expo) 600ms forwards; }
-    .c-fire-draw {
-      animation:
-        drawPath 1.2s var(--ease-out-expo) 800ms forwards,
-        fadeOut 250ms ease 2000ms forwards;
-    }
-    .c-fire-dash {
-      fill: none;
-      stroke-dasharray: 0.025 0.013;
-      opacity: 0;
-      animation:
-        fadeIn 300ms ease 2000ms forwards,
-        fireDash 5s linear 2000ms infinite;
-    }
-    .c4 { animation: drawPath 1s var(--ease-out-expo) 1000ms forwards; }
-    .map-labels, .map-coords, .map-scale { opacity: 0; animation: fadeIn 600ms ease 2.2s forwards; }
-    .live-dot { animation: livePulse 2s ease-in-out infinite; }
-    .data-point { opacity: 0; transform-box: fill-box; transform-origin: center; animation: pointPop 500ms var(--ease-out-quart) forwards; }
-    .dp1 { animation-delay: 1.8s; }
-    .dp2 { animation-delay: 1.95s; }
-    .dp3 { animation-delay: 2.1s; }
-    .point-ring {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: ringPulse 3s ease-out infinite;
-    }
-    .dp1 .point-ring { animation-delay: 2.5s; }
-    .dp2 .point-ring { animation-delay: 2.8s; }
-    .dp3 .point-ring { animation-delay: 3.1s; }
-
-    /* ─── Gate form ─── */
-    .gate-label {
-      font-size: 0.6875rem;
-      font-weight: 550;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-tertiary);
-      margin-top: clamp(1.75rem, 3vw, 2.5rem);
-      margin-bottom: 0.625rem;
-      opacity: 0;
-      transform: translateY(10px);
-      animation: fadeUp 700ms var(--ease-out-quart) 800ms forwards;
-    }
-
-    .gate-form {
-      display: flex;
-      gap: 0.75rem;
-      max-width: 26rem;
-      opacity: 0;
-      transform: translateY(10px);
-      animation: fadeUp 700ms var(--ease-out-quart) 850ms forwards;
-    }
-
-    .gate-form input[type="password"] {
-      flex: 1;
-      min-width: 0;
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      color: var(--text);
-      background: #fff;
-      border: 1px solid var(--rule);
-      border-radius: 3px;
-      padding: 0.75rem 0.9375rem;
-      outline: none;
-      transition: border-color 150ms;
-    }
-    .gate-form input[type="password"]:focus { border-color: var(--accent); }
-
-    .gate-form button {
-      font-family: var(--font-body);
-      font-size: 0.875rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      color: #fff;
-      background: var(--accent);
-      border: none;
-      border-radius: 3px;
-      padding: 0 1.5rem;
-      cursor: pointer;
-      transition: background 150ms;
-      flex-shrink: 0;
-    }
-    .gate-form button:hover { background: var(--accent-warm); }
-
-    .gate-error {
-      display: flex;
-      align-items: baseline;
-      gap: 0.625rem;
-      font-size: 0.8125rem;
-      color: var(--accent);
-      font-weight: 500;
-      margin-top: clamp(1.75rem, 3vw, 2.5rem);
-      max-width: 26rem;
-    }
-    .gate-error::before {
-      content: '';
-      width: 8px;
-      height: 1.5px;
-      background: var(--accent);
-      flex-shrink: 0;
-      transform: translateY(-2px);
-    }
-
-    /* ─── Footer ─── */
-    .site-footer {
-      padding: clamp(1.5rem, 3vw, 2rem) clamp(1.5rem, 5vw, 4rem);
-      border-top: 1px solid var(--rule);
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    .footer-copy { font-size: 0.75rem; color: var(--text-tertiary); }
-
-    /* ─── Keyframes ─── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes revealLine {
-      from { opacity: 0; transform: translateY(105%); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
-    @keyframes drawPath { to { stroke-dashoffset: 0; } }
-    @keyframes fireDash { to { stroke-dashoffset: -0.076; } }
-    @keyframes livePulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.25; }
-    }
-    @keyframes pointPop {
-      from { opacity: 0; transform: scale(0); }
-      to   { opacity: 1; transform: scale(1); }
-    }
-    @keyframes ringPulse {
-      0%   { transform: scale(1); opacity: 0.55; }
-      100% { transform: scale(2); opacity: 0; }
-    }
-
-    /* ─── Reduced Motion ─── */
-    @media (prefers-reduced-motion: reduce) {
-      .hero-eyebrow, .hero-headline .line span, .hero-sub, .hero-vis,
-      .gate-label, .gate-form { animation: none; opacity: 1; transform: none; }
-      .contour, .c-fire-draw { animation: none; stroke-dashoffset: 0; }
-      .c-fire-dash { animation: none; opacity: 1; }
-      .c-fire-draw { opacity: 0; }
-      .map-grid, .map-labels, .map-coords, .map-scale { animation: none; opacity: 1; }
-      .data-point { animation: none; opacity: 1; transform: none; }
-      .point-ring { animation: none; opacity: 0; }
-      .live-dot { animation: none; }
-    }
-
-    /* ─── Responsive ─── */
     @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; }
-      .hero-vis { max-width: 380px; justify-self: start; }
+      .gate-copy, .gate-photo { grid-column: 1 / -1; }
+      .gate-copy { padding-block: 2.5rem 3rem; }
+      .frames { flex: none; height: 46svh; min-height: 16rem; }
     }
-    @media (max-width: 480px) {
-      .gate-form { flex-direction: column; }
-      .gate-form button { padding: 0.8125rem 1.5rem; }
+    @media (max-width: 420px) {
+      .field { flex-direction: column; gap: 0.5rem; }
+      .field input { flex: none; width: 100%; }
+      .field button { width: 100%; }
     }
   </style>
 </head>
 <body>
-
-  <header class="site-header">
-    <a href="/" class="logo">
-      <img src="allblack.png" alt="Phoenix Fire Labs" class="logo-img" />
-      <span class="logo-sub">Fire Labs</span>
-    </a>
-    <a href="mailto:founders@phoenixfirelabs.com" class="header-link">Contact</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/" data-rise><img src="assets/logo-light.png" width="814" height="249" alt="Phoenix Fire Labs"></a>
+      <a class="mail" href="mailto:founders@phoenixfirelabs.com" data-rise style="--i:1">Contact</a>
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <div class="hero-eyebrow">Private Preview</div>
-        <h1 class="hero-headline">
-          <span class="line"><span>Hey!</span></span>
-          <span class="line"><span>You found us.</span></span>
-        </h1>
-        <p class="hero-sub">
-          We're building something pretty awesome, but we aren't ready to show
-          everyone just yet. Reach out to
-          <a href="mailto:founders@phoenixfirelabs.com">founders@phoenixfirelabs.com</a>
-          to learn more, and maybe even get the secret password to our site!
-        </p>
+  <main class="gate">
+    <div class="gate-copy">
+      <h1 data-rise style="--i:1">Private preview</h1>
+      <p class="gate-lede" data-rise style="--i:2">Phoenix Fire Labs builds Mockingbird, radio intelligence for wildfire incident command. Enter the password the founders sent you to see it.</p>
 
-        <div class="gate-error" id="login-error" style="display:none;">That password didn't work. Give it another try.</div>
-
-        <div class="gate-label">Password</div>
-        <form method="POST" action="/api/login" class="gate-form">
-          <input type="hidden" name="redirect" id="redirect-field" value="/">
-          <input type="password" id="password" name="password" autocomplete="current-password" autofocus required>
+      <form method="POST" action="/api/login">
+        <input type="hidden" name="redirect" id="redirect-field" value="/">
+        <label for="password" data-rise style="--i:3">Password</label>
+        <div class="field" data-rise style="--i:4">
+          <input type="password" id="password" name="password" autocomplete="current-password" required autofocus>
           <button type="submit">Enter</button>
-        </form>
+        </div>
+        <p class="error" id="login-error" role="alert" hidden>That password didn’t work. Check it and try again.</p>
+      </form>
+
+      <p class="ask" data-rise style="--i:5">No password yet? <a href="mailto:founders@phoenixfirelabs.com?subject=Mockingbird%20preview%20access">Ask the founders for access</a>.</p>
+    </div>
+
+    <figure class="gate-photo" data-rise style="--i:2">
+      <div class="frames" id="frames">
+        <img src="assets/photo-radio-call.webp" width="2400" height="1600" alt="A wildland firefighter in a yellow shirt and helmet talks into a handheld radio on a desert road." style="object-position: 60% 30%" data-caption="Wildland fire crew near Quail Mountain, Joshua Tree National Park, 2020. Photo: NPS, public domain.">
+        <img src="assets/photo-night-briefing.webp" width="2400" height="1600" alt="An engine crew in fire gear stands in a circle for a briefing at night, lit by the headlights of their truck." loading="lazy" decoding="async" data-caption="CAL FIRE engine crews are briefed before night operations on the American Fire, Tahoe National Forest, 2013. Photo: USDA, public domain.">
+        <img src="assets/photo-radio-cache.webp" width="2400" height="1800" alt="A handheld radio clipped into an open case beside its printed radio check-out log." loading="lazy" decoding="async" data-caption="A radio kit and its check-out log at the National Interagency Incident Communications Division radio cache, Boise. Photo: BLM, public domain.">
+        <img src="assets/photo-fireline.webp" width="2000" height="1125" alt="A hotshot crew in helmets digs fireline with hand tools on a steep forested slope, smoke rising behind them." loading="lazy" decoding="async" data-caption="Blue Ridge Hotshots dig fireline on the Dixie Fire, Lassen National Forest, 2021. Photo: USDA Forest Service, public domain.">
       </div>
-
-      <div class="hero-vis" aria-hidden="true">
-        <svg class="hero-map" viewBox="0 0 480 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g class="map-grid">
-            <line x1="0" y1="100" x2="480" y2="100" stroke="var(--rule)" stroke-width="0.5" stroke-dasharray="2 6"/>
-            <line x1="0" y1="200" x2="480" y2="200" stroke="var(--rule)" stroke-width="0.5" stroke-dasharray="2 6"/>
-            <line x1="0" y1="300" x2="480" y2="300" stroke="var(--rule)" stroke-width="0.5" stroke-dasharray="2 6"/>
-            <line x1="120" y1="0" x2="120" y2="400" stroke="var(--rule)" stroke-width="0.5" stroke-dasharray="2 6"/>
-            <line x1="240" y1="0" x2="240" y2="400" stroke="var(--rule)" stroke-width="0.5" stroke-dasharray="2 6"/>
-            <line x1="360" y1="0" x2="360" y2="400" stroke="var(--rule)" stroke-width="0.5" stroke-dasharray="2 6"/>
-          </g>
-
-          <path class="contour c1"
-            d="M 55,295 C 42,232 68,158 128,112 C 188,66 268,52 342,62 C 416,72 460,132 467,198 C 474,264 456,324 400,358 C 344,392 252,396 182,376 C 112,356 68,358 55,295 Z"
-            stroke="var(--text-tertiary)" stroke-width="0.75" pathLength="1" opacity="0.45"/>
-
-          <path class="contour c2"
-            d="M 108,274 C 98,222 118,172 168,140 C 218,108 294,96 352,110 C 410,124 440,170 444,228 C 448,286 430,328 384,350 C 338,372 250,376 194,358 C 138,340 118,326 108,274 Z"
-            stroke="var(--text-tertiary)" stroke-width="0.75" pathLength="1" opacity="0.55"/>
-
-          <path class="contour c-fire-draw"
-            d="M 162,255 C 157,218 172,184 212,160 C 252,136 318,127 360,144 C 402,161 422,200 420,240 C 418,280 402,312 370,330 C 338,348 264,352 222,334 C 180,316 167,292 162,255 Z"
-            stroke="var(--accent)" stroke-width="1.5" pathLength="1"/>
-
-          <path class="c-fire-dash"
-            d="M 162,255 C 157,218 172,184 212,160 C 252,136 318,127 360,144 C 402,161 422,200 420,240 C 418,280 402,312 370,330 C 338,348 264,352 222,334 C 180,316 167,292 162,255 Z"
-            stroke="var(--accent)" stroke-width="1.5" pathLength="1"/>
-
-          <path class="contour c4"
-            d="M 228,240 C 225,218 238,200 268,185 C 298,170 335,168 358,180 C 381,192 390,214 388,238 C 386,262 374,280 350,290 C 326,300 278,302 255,292 C 232,282 231,262 228,240 Z"
-            stroke="var(--accent)" stroke-width="0.75" pathLength="1" opacity="0.45"/>
-
-          <g class="map-labels">
-            <text x="66" y="300" fill="var(--text-tertiary)" font-size="7.5" font-family="Figtree, system-ui, sans-serif">1200</text>
-            <text x="116" y="280" fill="var(--text-tertiary)" font-size="7.5" font-family="Figtree, system-ui, sans-serif">1400</text>
-            <text x="170" y="260" fill="var(--accent)" font-size="7.5" font-family="Figtree, system-ui, sans-serif" font-weight="500">1600</text>
-            <text x="235" y="245" fill="var(--accent)" font-size="7" font-family="Figtree, system-ui, sans-serif" opacity="0.55">1800</text>
-          </g>
-
-          <g class="map-labels">
-            <text x="365" y="150" fill="var(--accent)" font-size="6.5" font-family="Figtree, system-ui, sans-serif" font-weight="600" letter-spacing="0.08em" opacity="0.7">ACTIVE PERIMETER</text>
-          </g>
-
-          <g class="data-points">
-            <g transform="translate(142, 132)">
-              <g class="data-point dp1">
-                <circle r="10" fill="var(--accent)" opacity="0" class="point-ring"/>
-                <circle r="3.5" fill="var(--accent)"/>
-              </g>
-            </g>
-            <g transform="translate(418, 198)">
-              <g class="data-point dp2">
-                <circle r="10" fill="var(--accent)" opacity="0" class="point-ring"/>
-                <circle r="3.5" fill="var(--accent)"/>
-              </g>
-            </g>
-            <g transform="translate(305, 352)">
-              <g class="data-point dp3">
-                <circle r="10" fill="var(--accent)" opacity="0" class="point-ring"/>
-                <circle r="3.5" fill="var(--accent)"/>
-              </g>
-            </g>
-          </g>
-
-          <g class="map-coords">
-            <text x="385" y="24" fill="var(--text-tertiary)" font-size="7.5" font-family="Figtree, system-ui, sans-serif" letter-spacing="0.04em">34.05°N</text>
-            <text x="420" y="388" fill="var(--text-tertiary)" font-size="7.5" font-family="Figtree, system-ui, sans-serif" letter-spacing="0.04em">118.52°W</text>
-          </g>
-
-          <g class="map-labels" transform="translate(435, 50)">
-            <circle r="3" fill="var(--accent)" class="live-dot"/>
-            <text x="8" y="3.5" fill="var(--accent)" font-size="7" font-family="Figtree, system-ui, sans-serif" font-weight="700" letter-spacing="0.1em">LIVE</text>
-          </g>
-
-          <g class="map-scale" transform="translate(18, 380)">
-            <line x1="0" y1="0" x2="42" y2="0" stroke="var(--text-tertiary)" stroke-width="1"/>
-            <line x1="0" y1="-3" x2="0" y2="3" stroke="var(--text-tertiary)" stroke-width="1"/>
-            <line x1="42" y1="-3" x2="42" y2="3" stroke="var(--text-tertiary)" stroke-width="1"/>
-            <text x="10" y="12" fill="var(--text-tertiary)" font-size="7" font-family="Figtree, system-ui, sans-serif">500m</text>
-          </g>
-        </svg>
-      </div>
-    </section>
+      <figcaption id="frames-caption">Wildland fire crew near Quail Mountain, Joshua Tree National Park, 2020. Photo: NPS, public domain.</figcaption>
+    </figure>
   </main>
 
-  <footer class="site-footer">
-    <img src="allblack.png" alt="Phoenix Fire Labs" style="height:24px;width:auto;display:block;" />
-    <div class="footer-copy">&copy; 2026 Phoenix Fire Labs</div>
-  </footer>
+  <footer class="foot">© 2026 Phoenix Fire Labs</footer>
 
   <script>
-    var params = new URLSearchParams(window.location.search);
-    var redirectParam = params.get('redirect');
-    if (redirectParam && redirectParam.startsWith('/')) {
-      try {
-        var redirectUrl = new URL(redirectParam, window.location.origin);
-        if (redirectUrl.origin === window.location.origin) {
-          document.getElementById('redirect-field').value = redirectUrl.pathname + redirectUrl.search + redirectUrl.hash;
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const redirect = params.get('redirect');
+      if (redirect && redirect.startsWith('/') && !redirect.startsWith('//')) {
+        try {
+          const url = new URL(redirect, location.origin);
+          if (url.origin === location.origin) document.getElementById('redirect-field').value = url.pathname + url.search + url.hash;
+        } catch (error) {
+          // Keep the default same-origin destination.
         }
-      } catch (error) {
-        // Keep the default same-origin destination.
       }
-    }
-    if (params.get('error') === '1') {
-      document.getElementById('login-error').style.display = 'flex';
-    }
+      if (params.get('error') === '1') {
+        const input = document.getElementById('password');
+        const error = document.getElementById('login-error');
+        error.hidden = false;
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', 'login-error');
+      }
+
+      // The photographs crossfade slowly, as on the main site; one still picture under reduced motion.
+      const imgs = [...document.querySelectorAll('#frames img')];
+      const caption = document.getElementById('frames-caption');
+      let i = 0, timer = 0;
+      imgs[0].classList.add('is-on');
+      const next = () => {
+        imgs[i].classList.remove('is-on');
+        i = (i + 1) % imgs.length;
+        imgs[i].classList.add('is-on');
+        caption.textContent = imgs[i].dataset.caption;
+      };
+      const run = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(next, 6500); };
+      document.addEventListener('visibilitychange', () => (document.hidden ? clearInterval(timer) : run()));
+      run();
+    })();
   </script>
 </body>
 </html>

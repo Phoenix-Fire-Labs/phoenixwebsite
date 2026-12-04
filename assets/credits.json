@@ -1,0 +1,160 @@
+[
+ {
+  "file": "assets/photo-radio-call.webp",
+  "media": "image",
+  "ref": "commons:161493191",
+  "title": "Wildland fire crew near Quail Mountain (51183972328)",
+  "creator": "Joshua Tree National Park",
+  "creatorUrl": null,
+  "date": "Taken on 15 August 2020, 18:04:31",
+  "license": "public domain",
+  "licenseCode": "pd",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "creditRequired": false,
+  "page": "https://commons.wikimedia.org/wiki/File:Wildland_fire_crew_near_Quail_Mountain_(51183972328).jpg",
+  "via": "Wikimedia Commons",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Wildland_fire_crew_near_Quail_Mountain_%2851183972328%29.jpg/3840px-Wildland_fire_crew_near_Quail_Mountain_%2851183972328%29.jpg",
+  "width": 3840,
+  "height": 2560,
+  "bytes": 1113787,
+  "credit": "\"Wildland fire crew near Quail Mountain (51183972328)\" by Joshua Tree National Park, public domain, via Wikimedia Commons",
+  "notes": [
+   "Converted to greyscale and resized for the page."
+  ],
+  "saved": "2026-12-04T04:07:13.560Z"
+ },
+ {
+  "file": "assets/photo-night-briefing.webp",
+  "media": "image",
+  "ref": "commons:184445986",
+  "title": "20130810-FS-UNK-0008 (9610307318)",
+  "creator": "USDAgov",
+  "creatorUrl": null,
+  "date": "Taken on 10 August 2013",
+  "license": "public domain",
+  "licenseCode": "pd",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "creditRequired": false,
+  "page": "https://commons.wikimedia.org/wiki/File:20130810-FS-UNK-0008_(9610307318).jpg",
+  "via": "Wikimedia Commons",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/20130810-FS-UNK-0008_%289610307318%29.jpg/3840px-20130810-FS-UNK-0008_%289610307318%29.jpg",
+  "width": 3840,
+  "height": 2560,
+  "bytes": 1520037,
+  "credit": "\"20130810-FS-UNK-0008 (9610307318)\" by USDAgov, public domain, via Wikimedia Commons",
+  "notes": [
+   "Converted to greyscale and resized for the page."
+  ],
+  "saved": "2026-12-04T04:07:15.774Z"
+ },
+ {
+  "file": "assets/photo-radio-cache.webp",
+  "media": "image",
+  "ref": "commons:161731465",
+  "title": "My Public Lands Roadtrip- National Interagency Incident Communications Division or Radio Cache (20940835431)",
+  "creator": "mypubliclands",
+  "creatorUrl": null,
+  "date": "Taken on 10 February 2012, 14:12:14",
+  "license": "public domain",
+  "licenseCode": "pd",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "creditRequired": false,
+  "page": "https://commons.wikimedia.org/wiki/File:My_Public_Lands_Roadtrip-_National_Interagency_Incident_Communications_Division_or_Radio_Cache_(20940835431).jpg",
+  "via": "Wikimedia Commons",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/e/e6/My_Public_Lands_Roadtrip-_National_Interagency_Incident_Communications_Division_or_Radio_Cache_%2820940835431%29.jpg",
+  "width": 3072,
+  "height": 2304,
+  "bytes": 1746010,
+  "credit": "\"My Public Lands Roadtrip- National Interagency Incident Communications Division or Radio\u2026\" by mypubliclands, public domain, via Wikimedia Commons",
+  "notes": [
+   "Converted to greyscale and resized for the page."
+  ],
+  "saved": "2026-12-04T04:07:16.297Z"
+ },
+ {
+  "file": "assets/photo-fireline.webp",
+  "media": "image",
+  "ref": "commons:185443391",
+  "title": "BlueRidgeHotShots-Lassen-Sept2021-368 (51539926433)",
+  "creator": "Forest Service Photography",
+  "creatorUrl": null,
+  "date": "Taken on 11 September 2021, 15:11:18",
+  "license": "public domain",
+  "licenseCode": "pd",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "creditRequired": false,
+  "page": "https://commons.wikimedia.org/wiki/File:BlueRidgeHotShots-Lassen-Sept2021-368_(51539926433).jpg",
+  "via": "Wikimedia Commons",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/BlueRidgeHotShots-Lassen-Sept2021-368_%2851539926433%29.jpg/3840px-BlueRidgeHotShots-Lassen-Sept2021-368_%2851539926433%29.jpg",
+  "width": 3840,
+  "height": 2161,
+  "bytes": 3168407,
+  "credit": "\"BlueRidgeHotShots-Lassen-Sept2021-368 (51539926433)\" by Forest Service Photography, public domain, via Wikimedia Commons",
+  "notes": [
+   "Converted to greyscale and resized for the page."
+  ],
+  "saved": "2026-12-04T04:07:18.786Z"
+ },
+ {
+  "file": "assets/map-palisades.webp",
+  "media": "image",
+  "ref": "usgs:USGSImageryOnly z15",
+  "title": "Pacific Palisades, aerial imagery",
+  "creator": "USGS The National Map",
+  "license": "public domain",
+  "licenseCode": "pd",
+  "creditRequired": false,
+  "page": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
+  "via": "USGS The National Map",
+  "credit": "Aerial imagery: USGS The National Map, public domain",
+  "notes": [
+   "Stitched from zoom-15 tiles, greyscale and darkened."
+  ]
+ },
+ {
+  "file": "assets/call-engine-84.mp3",
+  "media": "audio",
+  "ref": "mockingbird demo-c07.wav",
+  "title": "Engine 84 water tender call (synthetic)",
+  "creator": "Phoenix Fire Labs (synthetic voice: LJ Speech, public domain)",
+  "license": "Phoenix Fire Labs",
+  "licenseCode": "own",
+  "creditRequired": false,
+  "page": "",
+  "via": "Mockingbird scripted scenario",
+  "credit": "Synthetic radio call from the Mockingbird scripted scenario",
+  "notes": [
+   "Not real radio traffic."
+  ]
+ },
+ {
+  "file": "assets/photo-palisades-night.webp",
+  "media": "image",
+  "ref": "provided by the site owner",
+  "title": "The Palisades Fire ravages a neighborhood amid high winds in the Pacific Palisades neighborhood of Los Angeles, Tuesday, Jan. 7, 2025.",
+  "creator": "Ethan Swope, AP",
+  "license": "provided by the site owner",
+  "creditRequired": true,
+  "page": "",
+  "via": "Site owner",
+  "credit": "Photo: Ethan Swope, AP",
+  "notes": [
+   "Supplied by the site owner, who confirmed it may be used. Resized; colour kept."
+  ]
+ },
+ {
+  "file": "assets/photo-palisades-after.webp",
+  "media": "image",
+  "ref": "provided by the site owner",
+  "title": "Pacific Palisades from the air, January 2025",
+  "creator": "Los Angeles Times",
+  "license": "provided by the site owner",
+  "creditRequired": true,
+  "page": "",
+  "via": "Site owner",
+  "credit": "Photo: Los Angeles Times",
+  "notes": [
+   "Supplied by the site owner, who confirmed it may be used. Converted to greyscale and resized."
+  ]
+ }
+]
