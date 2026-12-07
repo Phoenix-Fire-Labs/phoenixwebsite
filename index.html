@@ -1244,8 +1244,9 @@
       let current = '';
       const setStep = (name) => {
         if (name === current) return;
+        // Leaving Heard on a wide screen hides its player, so its call stops; other moves leave the audio alone.
+        if (current === 'heard' && wide.matches) stopAudio();
         current = name;
-        if (name !== 'heard' && wide.matches) stopAudio();
         const at = states.findIndex((s) => s.dataset.st === name);
         steps.forEach((s) => s.classList.toggle('is-active', s.dataset.state === name));
         states.forEach((s, n) => { s.classList.toggle('is-on', n === at); s.classList.toggle('is-before', n < at); });
@@ -1254,8 +1255,13 @@
       };
       if ('IntersectionObserver' in window && !reduce) {
         const seen = new IntersectionObserver((entries) => {
-          entries.forEach((e) => { if (e.isIntersecting) onScreen.add(e.target); else onScreen.delete(e.target); });
-          states.forEach((s) => { if (!wide.matches || s.classList.contains('is-on')) perform(s, false); });
+          entries.forEach((e) => {
+            if (!e.isIntersecting) { onScreen.delete(e.target); return; }
+            onScreen.add(e.target);
+            // Wide: the current state plays again each time it comes back on screen. Narrow: each state plays once.
+            if (!wide.matches) perform(e.target, false);
+            else if (e.target.classList.contains('is-on')) perform(e.target, true);
+          });
         }, { threshold: 0.35 });
         states.forEach((s) => seen.observe(s));
       } else {

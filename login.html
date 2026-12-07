@@ -120,8 +120,8 @@
       @keyframes rise { to { opacity: 1; transform: none; } }
       .frames img.is-on { animation: drift 9s linear both; }
       @keyframes drift { from { transform: scale(1.06); } to { transform: scale(1); } }
-      /* A wrong password: the field shakes its head once it has arrived. */
-      #password[aria-invalid="true"] { animation: shake 460ms cubic-bezier(0.36, 0.07, 0.19, 0.97) 1000ms both; }
+      /* A wrong password: the field shakes its head once its entrance has finished (0.51s delay + 0.8s rise). */
+      #password[aria-invalid="true"] { animation: shake 460ms cubic-bezier(0.36, 0.07, 0.19, 0.97) 1310ms both; }
       @keyframes shake { 15%, 85% { transform: translateX(-2px); } 30%, 70% { transform: translateX(4px); } 45%, 55% { transform: translateX(-5px); } }
     }
 
