@@ -167,7 +167,7 @@
       background: #2a2c30; border-left: 3px solid var(--ui-amber);
       display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; column-gap: 0.5rem; align-items: baseline;
       grid-template-areas: "pri title title time" "meta meta meta meta" "state state actions actions" "quote quote quote quote";
-      transition: background-color 300ms ease;
+      transition: background-color 300ms ease, border-color 300ms ease;
     }
     .req.is-emergency { border-left-color: var(--ui-red); background: #3a2526; }
     .req.is-acked { border-left-color: var(--ui-green); }
@@ -191,7 +191,7 @@
 
     .air { padding: 0.5rem 0 0.625rem; border-bottom: 1px solid var(--ui-line); } /* taste-skill-ignore: inside a data-ui fragment or form field */
     .air-head { display: flex; gap: 0.5rem; align-items: baseline; flex-wrap: wrap; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .chan { padding: 0 0.375rem; background: #383b40; color: var(--ink); font-weight: 600; }
+    .chan { padding: 0 0.375rem; background: #383b40; color: var(--ink); font-weight: 600; transition: background-color 400ms ease, color 400ms ease; }
     .air.is-live .chan { background: var(--accent); color: var(--accent-ink); }
     .air-unit { color: var(--ink); font-weight: 600; }
     .air-text { color: var(--ink); margin-top: 0.125rem; }
@@ -272,6 +272,7 @@
     .pin.is-grey { background: #8b8f96; }
     .pin.is-area { width: 4.5rem; height: 3rem; margin: -1.5rem 0 0 -2.25rem; background: rgba(242, 182, 61, 0.18); border: 1px dashed var(--ui-amber); box-shadow: none; } /* taste-skill-ignore: inside a data-ui fragment or form field */
     .pin.is-focus { width: 1.125rem; height: 1.125rem; margin: -0.5625rem 0 0 -0.5625rem; box-shadow: 0 0 0 3px rgba(24, 25, 27, 0.85), 0 0 0 7px rgba(242, 182, 61, 0.45); } /* taste-skill-ignore: inside a data-ui fragment or form field */
+    .pin.is-focus::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--ui-amber); opacity: 0; pointer-events: none; } /* taste-skill-ignore: inside a data-ui fragment or form field */
     .pin-label { position: absolute; left: var(--x); top: var(--y); transform: translate(1rem, -50%); padding: 0.25rem 0.5rem; background: rgba(24, 25, 27, 0.9); color: var(--ink); white-space: nowrap; }
     .pin-label strong { font-weight: 600; }
     .map-legend { position: absolute; left: 0.75rem; bottom: 0.75rem; display: grid; gap: 0.125rem; padding: 0.5rem 0.75rem; background: rgba(24, 25, 27, 0.9); }
@@ -307,9 +308,10 @@
       grid-area: 1 / 1; width: 100%; max-width: 42rem;
       background: var(--paper); color: #1b1c1e; font-size: var(--step-small); line-height: 1.35;
       padding: 1.125rem 1.375rem 1.25rem;
-      transition: opacity 200ms ease;
     }
     .js .sheet:not(.is-on) { opacity: 0; visibility: hidden; }
+    .sheet.is-on { animation: fade-in 300ms ease-out; }
+    @keyframes fade-in { from { opacity: 0; } }
     .no-js .sheet { grid-area: auto; margin-bottom: 1rem; }
     .sheet-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.75rem; }
     .sheet-title { font-size: var(--step-body); font-weight: 600; line-height: 1.2; }
@@ -371,7 +373,7 @@
     .ask-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 45%; }
     .ask-photo figcaption { margin-top: 0.75rem; color: var(--muted); font-size: var(--step-small); }
     .ask h2 { font-size: var(--step-lead); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 1.75rem; }
-    .ask h2 span { display: block; }
+    .ask h2 > span { display: block; }
     .ask h2 .soft { color: var(--muted); }
     .ask-field { position: relative; }
     .ask-field input {
@@ -431,6 +433,70 @@
       /* The band's photographs drift while they hold. */
       .band img.is-on { animation: drift 9s linear both; }
       @keyframes drift { from { transform: scale(1.06); } to { transform: scale(1); } }
+
+      /* Section headings rise word by word from behind their baselines, the way the hero's lines do. */
+      .js [data-reveal="lines"] { opacity: 1; transform: none; }
+      .js [data-reveal="lines"] .w {
+        display: inline-block; transform: translateY(100%); clip-path: inset(0 -0.1em 100% -0.1em);
+        transition: transform 900ms var(--ease-out), clip-path 900ms var(--ease-out); transition-delay: calc(var(--w) * 55ms);
+      }
+      .js [data-reveal="lines"].is-in .w { transform: none; clip-path: inset(-0.1em -0.1em -0.25em -0.1em); }
+
+      /* The founders sign the letter: each name is written in from the left. */
+      .js [data-reveal="sign"] { opacity: 1; transform: none; }
+      .js [data-reveal="sign"] p:not(.role) { clip-path: inset(-0.2em 100% -0.2em 0); transition: clip-path 1000ms cubic-bezier(0.65, 0, 0.35, 1) calc(var(--n, 0) * 380ms); }
+      .js [data-reveal="sign"].is-in p:not(.role) { clip-path: inset(-0.2em -0.3em -0.2em 0); }
+      .js [data-reveal="sign"] .role { opacity: 0; transition: opacity 600ms ease 900ms; }
+      .js [data-reveal="sign"].is-in .role { opacity: 1; }
+
+      /* The request board acts out the rule: words arrive as they are transcribed, emergency traffic flashes as it
+         takes the top, a read-back's quote appears in the request it closes, and the visitor's turn is called out. */
+      .air.is-new .w { animation: word-in 300ms ease-out both; animation-delay: calc(var(--w) * 40ms + 80ms); }
+      .req.is-emergency.is-new { animation: req-in 500ms var(--ease-out), alarm 1600ms ease-out; }
+      .req.is-closed .req-quote { animation: fade-in 500ms ease-out; }
+      .req.is-turn { animation: call-out 900ms var(--ease-out) 2; }
+      .board-hint.is-new, .req-state.is-new { animation: text-in 380ms var(--ease-out); }
+      @keyframes word-in { from { opacity: 0; filter: blur(3px); } }
+      @keyframes alarm { from { background-color: #6b2b29; } }
+      @keyframes call-out { from { outline-offset: 8px; outline-color: rgba(244, 100, 4, 0); } }
+      @keyframes text-in { from { opacity: 0; transform: translateY(4px); } }
+
+      /* How it works: the state that comes up moves in from the direction of the scroll, then performs its step.
+         Heard: the call's waveform draws and its words resolve. Request: the unit, resource and place are
+         highlighted in the words and fill the request. On the map: the camera settles, the pins land, the call's pin pings. */
+      .st { transition: opacity 450ms ease, visibility 450ms, transform 650ms var(--ease-out); }
+      .js .st:not(.is-on) { transform: translateY(18px); }
+      .js .st.is-before { transform: translateY(-18px); }
+      .js .st:not(.is-play) .wave span { transform: scaleY(0.05); }
+      .js .st:not(.is-play) :is(.st-transcript .w, .st-keys > *, .req, .pin, .pin-label, .map-legend) { opacity: 0; }
+      .js .st:not(.is-play) mark { box-shadow: inset 0 0 0 rgba(244, 100, 4, 0.45); }
+      .st.is-play .wave span { animation: bar-up 500ms var(--ease-out) both; animation-delay: calc(var(--b, 0) * 9ms + 100ms); }
+      .st.is-play .st-transcript .w { animation: word-in 300ms ease-out both; animation-delay: calc(var(--w) * 45ms + 550ms); }
+      .st.is-play mark { animation: mark-in 450ms var(--ease-out) both; animation-delay: calc(var(--m) * 220ms + 150ms); }
+      .st.is-play .st-keys > * { animation: text-in 380ms var(--ease-out) both; animation-delay: calc(var(--m) * 220ms + 330ms); }
+      .st.is-play .req { animation: req-in 500ms var(--ease-out) both; animation-delay: 950ms; }
+      .st.is-play .map { animation: map-in 1200ms var(--ease-out) both; }
+      .st.is-play .pin { animation: pin-drop 450ms var(--ease-out) both; animation-delay: calc(var(--p) * 110ms + 250ms); }
+      .st.is-play .pin.is-focus::after { animation: ping 1100ms ease-out 900ms 2; }
+      .st.is-play .pin-label { animation: label-in 420ms var(--ease-out) both; animation-delay: 950ms; }
+      .st.is-play .map-legend { animation: text-in 420ms var(--ease-out) both; animation-delay: 1100ms; }
+      @keyframes bar-up { from { transform: scaleY(0.05); } }
+      @keyframes mark-in { from { box-shadow: inset 0 0 0 rgba(244, 100, 4, 0.45); } }
+      @keyframes map-in { from { transform: translateX(-50%) scale(1.06); } }
+      @keyframes pin-drop { from { opacity: 0; transform: translateY(-12px) scale(0.5); } }
+      @keyframes ping { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }
+      @keyframes label-in { from { opacity: 0; translate: -8px 0; } }
+
+      /* Paperwork: a document is laid on the stack, the bar follows the open one, and the activity log writes
+         itself in, entry by entry, the first time it is seen. */
+      .sheet.is-on { animation: sheet-in 420ms var(--ease-out); }
+      .output-btn::after { transition: transform 320ms var(--ease-out); }
+      .sheet-stage.is-in #sheet-214 tbody tr { animation: fade-in 260ms ease-out both; animation-delay: calc(var(--r, 0) * 55ms + 450ms); }
+      @keyframes sheet-in { from { opacity: 0; transform: translateY(14px); } }
+
+      /* The send arrow leans the way the message goes. */
+      .ask-field button svg { transition: transform 200ms var(--ease-out); }
+      @media (hover: hover) { .ask-field button:hover svg { transform: translateX(3px); } }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -455,7 +521,7 @@
       .step[data-state="request"] { order: 3; } .st[data-st="request"] { order: 4; }
       .step[data-state="map"] { order: 5; } .st[data-st="map"] { order: 6; }
       .st, .no-js .st { position: relative; inset: auto; background: var(--surface); }
-      .js .st:not(.is-on) { opacity: 1; visibility: visible; }
+      .js .st:not(.is-on), .js .st.is-before { opacity: 1; visibility: visible; transform: none; }
       .st-map, .no-js .st-map { aspect-ratio: 4 / 3; overflow: hidden; }
       .outputs { padding-top: 0; margin-bottom: 2rem; }
       .outputs ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
@@ -656,7 +722,7 @@
     <section class="how" aria-labelledby="how-title">
       <div class="wrap grid anchor" id="how">
         <div class="steps">
-          <h2 id="how-title" data-reveal>From the air to the map</h2>
+          <h2 id="how-title" data-reveal="lines">From the air to the map</h2>
           <div class="step" data-state="heard">
             <h3>It hears every channel at once.</h3>
             <p>Analog FM and P25 trunked radio are recorded and transcribed as each call comes in. The original recording is always kept.</p>
@@ -692,11 +758,11 @@
             </div>
             <div class="st" data-st="request" data-ui role="group" aria-label="The request found in the call">
               <p class="st-bar"><span class="chan">OPS</span><span class="air-unit">Engine 84</span><time>14:03:40</time></p>
-              <p class="st-transcript">“Operations, <mark>Engine 84</mark>. We need a <mark>water tender</mark> at <mark>Palisades Charter High School</mark>.”</p>
+              <p class="st-transcript">“Operations, <mark style="--m:0">Engine 84</mark>. We need a <mark style="--m:1">water tender</mark> at <mark style="--m:2">Palisades Charter High School</mark>.”</p>
               <dl class="st-keys">
-                <dt>Unit</dt><dd>Engine 84</dd>
-                <dt>Resource</dt><dd>Water tender</dd>
-                <dt>Place</dt><dd>Palisades Charter High School</dd>
+                <dt style="--m:0">Unit</dt><dd style="--m:0">Engine 84</dd>
+                <dt style="--m:1">Resource</dt><dd style="--m:1">Water tender</dd>
+                <dt style="--m:2">Place</dt><dd style="--m:2">Palisades Charter High School</dd>
               </dl>
               <div class="req">
                 <p class="req-head"><span class="req-pri">Routine</span><time>14:03:40</time></p>
@@ -709,11 +775,11 @@
             <div class="st st-map" data-st="map" data-ui role="group" aria-label="The call placed on the map">
               <div class="map">
                 <img src="assets/map-palisades.webp" width="1305" height="984" alt="Aerial view of Pacific Palisades with the scenario’s calls pinned where they were placed." loading="lazy" decoding="async">
-                <span class="pin is-grey" style="--x:44.3%;--y:40.9%" title="Task Force 42, closed by read-back"></span>
-                <span class="pin is-red" style="--x:23.9%;--y:22%" title="Firefighter down, Division Alpha"></span>
-                <span class="pin is-area" style="--x:76.4%;--y:46.9%" title="Air support, east flank near Will Rogers State Park (approximate)"></span>
-                <span class="pin" style="--x:52.7%;--y:42.3%" title="Water tender, Engine 31"></span>
-                <span class="pin is-focus" style="--x:43.6%;--y:69.5%"></span>
+                <span class="pin is-grey" style="--x:44.3%;--y:40.9%;--p:0" title="Task Force 42, closed by read-back"></span>
+                <span class="pin is-red" style="--x:23.9%;--y:22%;--p:1" title="Firefighter down, Division Alpha"></span>
+                <span class="pin is-area" style="--x:76.4%;--y:46.9%;--p:2" title="Air support, east flank near Will Rogers State Park (approximate)"></span>
+                <span class="pin" style="--x:52.7%;--y:42.3%;--p:3" title="Water tender, Engine 31"></span>
+                <span class="pin is-focus" style="--x:43.6%;--y:69.5%;--p:5"></span>
                 <span class="pin-label" style="--x:43.6%;--y:69.5%"><strong>Water tender</strong>, Engine 84<br>Palisades Charter High School</span>
               </div>
               <p class="map-legend" aria-hidden="true"><span><i class="k-red"></i>Emergency</span><span><i></i>Open request</span><span><i class="k-grey"></i>Closed</span></p>
@@ -826,7 +892,7 @@
     <!-- Everything else it does, each with what it is for. -->
     <section class="caps" id="capabilities" aria-labelledby="caps-title">
       <div class="wrap">
-        <h2 id="caps-title" data-reveal>What else it does</h2>
+        <h2 id="caps-title" data-reveal="lines">What else it does</h2>
         <dl class="caps-list">
           <div data-reveal><dt>Search every call</dt><dd>Find any call by its words, channel, unit or place, then read the transcript and play the original recording.</dd></div>
           <div data-reveal style="--d:1"><dt>Ask the record</dt><dd>The Query view answers questions about the incident and shows the calls behind each answer.</dd></div>
@@ -851,14 +917,14 @@
           <figcaption>Pacific Palisades from the air, January 2025. Photo: Los Angeles Times.</figcaption>
         </figure>
         <div class="letter">
-          <h2 id="founders-title" data-reveal>Founded after the Palisades Fire</h2>
+          <h2 id="founders-title" data-reveal="lines">Founded after the Palisades Fire</h2>
           <p data-reveal>In January 2025 the Palisades Fire burned our homes.</p>
           <p data-reveal>We started Phoenix Fire Labs that November. We had lived the consequences of slow information on a fire, and we believe modern AI can materially improve outcomes for firefighters and the communities they protect.</p>
           <p data-reveal>Mockingbird is the first thing we are building. It listens so the people running an incident don’t have to hold every request in their heads, and it does that on a box at the command post, with or without a connection.</p>
           <p data-reveal>If you run incidents or a communications unit, we would like to show it to you.</p>
-          <div class="sign" data-reveal>
+          <div class="sign" data-reveal="sign">
             <p>Jack Phelps, Princeton</p>
-            <p>Carter LaSalle, Notre Dame</p>
+            <p style="--n:1">Carter LaSalle, Notre Dame</p>
             <p class="role">Founders, Phoenix Fire Labs</p>
           </div>
           <p class="inception" data-reveal><img src="nvidia-inception-program-badge-rgb-for-screen.svg" width="500" height="216" alt="NVIDIA Inception Program">Phoenix Fire Labs is a member of NVIDIA Inception.</p>
@@ -870,7 +936,7 @@
     <section class="contact" aria-labelledby="contact-title">
       <div class="wrap grid anchor" id="contact">
         <form class="ask" id="ask" action="mailto:founders@phoenixfirelabs.com" method="get">
-          <h2 id="contact-title" data-reveal><span class="soft">See Mockingbird on a real incident.</span><span>Tell us your agency or team.</span></h2>
+          <h2 id="contact-title" data-reveal="lines"><span class="soft" data-split>See Mockingbird on a real incident.</span><span data-split>Tell us your agency or team.</span></h2>
           <div class="ask-field" data-reveal style="--d:1">
             <label class="sr-only" for="agency">Agency or team</label>
             <input id="agency" name="subject" type="text" placeholder="Agency or team" autocomplete="organization" required>
@@ -906,6 +972,26 @@
   <script>
   (() => {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---------- Words: transcripts arrive word by word, section headings rise word by word ---------- */
+    const split = (el, n = 0) => {
+      const words = el.textContent.trim().split(/\s+/);
+      el.textContent = '';
+      words.forEach((w, i) => {
+        const s = document.createElement('span');
+        s.className = 'w'; s.style.setProperty('--w', n + i); s.textContent = w;
+        el.append(s);
+        if (i < words.length - 1) el.append(' ');
+      });
+      return n + words.length;
+    };
+    if (!reduce) {
+      document.querySelectorAll('[data-reveal="lines"]').forEach((h) => {
+        const parts = h.querySelectorAll('[data-split]');
+        (parts.length ? [...parts] : [h]).reduce((n, p) => split(p, n), 0);
+      });
+      document.querySelectorAll('.air-text, [data-st="heard"] .st-transcript').forEach((p) => split(p));
+    }
 
     /* ---------- Entrances ---------- */
     const reveals = document.querySelectorAll('[data-reveal]');
@@ -944,7 +1030,6 @@
         const x = START + Math.floor(s);
         return [Math.floor(x / 3600), Math.floor(x / 60) % 60, x % 60].map((n) => String(n).padStart(2, '0')).join(':');
       };
-      const setState = (r, text) => { r.querySelector('.req-state').textContent = text; };
       const counts = () => {
         openCount.textContent = [...openList.children].filter((r) => !r.classList.contains('is-pending')).length;
         closedCount.textContent = [...closedList.children].filter((r) => !r.classList.contains('is-pending')).length;
@@ -971,6 +1056,24 @@
         }
       };
       const flash = (el) => { if (quiet) return; el.classList.remove('is-new'); void el.offsetWidth; el.classList.add('is-new'); };
+      const setState = (r, text) => { const s = r.querySelector('.req-state'); s.textContent = text; flash(s); };
+      const setHint = (text) => { hint.textContent = text; flash(hint); };
+      // Cards travel to their new places instead of jumping: a new request pushes the ones below it down,
+      // and a request closed by read-back slides into the closed list.
+      const flip = (change) => {
+        if (reduce || quiet) return change();
+        const tops = new Map();
+        board.querySelectorAll('.req, .air, .closed-head').forEach((el) => {
+          if (!el.offsetParent) return;
+          tops.set(el, el.getBoundingClientRect().top);
+          el.getAnimations().forEach((a) => { if (a.id === 'flip') a.cancel(); });
+        });
+        change();
+        tops.forEach((top, el) => {
+          const dy = el.offsetParent ? top - el.getBoundingClientRect().top : 0;
+          if (Math.abs(dy) > 0.5) el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 560, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', id: 'flip' });
+        });
+      };
 
       // Every change the scenario makes, in scenario seconds.
       const events = [];
@@ -986,7 +1089,7 @@
         if (r.dataset.ackAt) events.push({ t: +r.dataset.ackAt + 2, run: () => setState(r, finalState.get(r)) });
         if (r.dataset.closedAt) events.push({ t: +r.dataset.closedAt + 2, run: () => {
           r.classList.add('is-closed'); r.classList.remove('is-acked'); setState(r, r.dataset.closedState);
-          const move = () => { closedList.prepend(r); flash(r); counts(); fit(); };
+          const move = () => flip(() => { closedList.prepend(r); counts(); fit(); });
           if (reduce || quiet) move(); else setTimeout(move, 700);
         } });
       });
@@ -994,9 +1097,9 @@
         const turn = board.querySelector('[data-turn]');
         if (turn && !turn.classList.contains('is-acked') && !turn.classList.contains('is-declined')) {
           turn.classList.add('is-turn');
-          hint.textContent = 'Your turn: acknowledge Engine 31’s water tender.';
+          setHint('Your turn: acknowledge Engine 31’s water tender.');
         } else {
-          hint.textContent = 'End of scenario.';
+          setHint('End of scenario.');
         }
       } });
       events.sort((a, b) => a.t - b.t);
@@ -1008,14 +1111,14 @@
           r.classList.add('is-pending'); r.classList.remove('is-acked', 'is-declined', 'is-turn', 'is-closed');
           openList.appendChild(r);
         });
-        hint.textContent = 'Synthetic calls at six times speed. Requests stay open until Command answers them.';
+        setHint('Synthetic calls at six times speed. Requests stay open until Command answers them.');
         clock.textContent = fmt(0); counts(); fit();
       };
       const step = () => {
-        let changed = false;
-        events.forEach((e, i) => { if (!done.has(i) && e.t <= t) { done.add(i); e.run(); changed = true; } });
+        const due = [];
+        events.forEach((e, i) => { if (!done.has(i) && e.t <= t) { done.add(i); due.push(e); } });
         clock.textContent = fmt(Math.min(t, 250));
-        if (changed) { counts(); fit(); }
+        if (due.length) flip(() => { due.forEach((e) => e.run()); counts(); fit(); });
       };
       const frame = (now) => {
         if (!playing) return;
@@ -1039,17 +1142,19 @@
         const btn = e.target.closest('[data-act]');
         if (!btn) return;
         const r = btn.closest('.req');
-        r.classList.remove('is-turn');
-        if (btn.dataset.act === 'ack') {
-          r.classList.add('is-acked');
-          setState(r, 'Acknowledged by you. It stays on the board until Command reads it back on the air.');
-          if (r.hasAttribute('data-turn')) hint.textContent = 'Acknowledged. Mockingbird still waits for the read-back before it closes the request.';
-        } else {
-          r.classList.add('is-declined');
-          setState(r, 'Declined by you');
-          closedList.prepend(r); counts();
-        }
-        fit();
+        flip(() => {
+          r.classList.remove('is-turn');
+          if (btn.dataset.act === 'ack') {
+            r.classList.add('is-acked');
+            setState(r, 'Acknowledged by you. It stays on the board until Command reads it back on the air.');
+            if (r.hasAttribute('data-turn')) setHint('Acknowledged. Mockingbird still waits for the read-back before it closes the request.');
+          } else {
+            r.classList.add('is-declined');
+            setState(r, 'Declined by you');
+            closedList.prepend(r); counts();
+          }
+          fit();
+        });
         // The clicked button goes away with its state, so put focus somewhere visible.
         const target = r.offsetParent ? r : ([...board.querySelectorAll('#reqs .req-actions button')].find((b) => b.offsetParent) || toggle);
         if (target === r) r.tabIndex = -1;
@@ -1081,6 +1186,7 @@
     /* ---------- Call audio, with the waveform as its progress bar ---------- */
     const copyTarget = document.querySelector('[data-wave-copy]');
     const source = document.querySelector('[data-wave]');
+    if (source) [...source.children].forEach((s, i) => s.style.setProperty('--b', i));
     if (copyTarget && source) copyTarget.innerHTML = source.innerHTML;
     let audio = null;
     const waves = document.querySelectorAll('[data-wave], [data-wave-copy]');
@@ -1114,6 +1220,7 @@
       const show = (n) => {
         imgs[i].classList.remove('is-on'); i = n; imgs[i].classList.add('is-on');
         caption.textContent = imgs[i].dataset.caption;
+        caption.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease-out' });
       };
       const run = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show((i + 1) % imgs.length), 6500); };
       if ('IntersectionObserver' in window) {
@@ -1127,15 +1234,33 @@
     const states = [...document.querySelectorAll('.st')];
     const goButtons = [...document.querySelectorAll('.stage-tabs button')];
     if (steps.length) {
+      const wide = matchMedia('(min-width: 1081px)');
+      // A state performs its step when it is on screen: on wide screens each time it comes up, on narrow screens once.
+      const onScreen = new Set();
+      const perform = (s, again) => {
+        if (!onScreen.has(s) || (s.classList.contains('is-play') && !again)) return;
+        s.classList.remove('is-play'); void s.offsetWidth; s.classList.add('is-play');
+      };
       let current = '';
       const setStep = (name) => {
         if (name === current) return;
         current = name;
-        if (name !== 'heard' && matchMedia('(min-width: 1081px)').matches) stopAudio();
+        if (name !== 'heard' && wide.matches) stopAudio();
+        const at = states.findIndex((s) => s.dataset.st === name);
         steps.forEach((s) => s.classList.toggle('is-active', s.dataset.state === name));
-        states.forEach((s) => s.classList.toggle('is-on', s.dataset.st === name));
+        states.forEach((s, n) => { s.classList.toggle('is-on', n === at); s.classList.toggle('is-before', n < at); });
         goButtons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.go === name));
+        if (wide.matches) perform(states[at], true);
       };
+      if ('IntersectionObserver' in window && !reduce) {
+        const seen = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) onScreen.add(e.target); else onScreen.delete(e.target); });
+          states.forEach((s) => { if (!wide.matches || s.classList.contains('is-on')) perform(s, false); });
+        }, { threshold: 0.35 });
+        states.forEach((s) => seen.observe(s));
+      } else {
+        states.forEach((s) => s.classList.add('is-play'));
+      }
       // Measured on every scroll frame, so it holds when the page is scrolled fast or back and forth.
       const pick = () => {
         const mid = innerHeight / 2;
@@ -1164,6 +1289,7 @@
     /* ---------- Paperwork: pick a document; until then they turn over slowly by themselves ---------- */
     const tabs = [...document.querySelectorAll('.output-btn')];
     const outputs = document.querySelector('.outputs');
+    document.querySelectorAll('#sheet-214 tbody tr').forEach((tr, i) => tr.style.setProperty('--r', i));
     const select = (tab) => {
       tabs.forEach((t) => {
         const on = t === tab;

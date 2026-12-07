@@ -108,12 +108,21 @@
       .frames:hover { transform: translateY(-6px); box-shadow: 0 22px 40px -22px rgba(0, 0, 0, 0.7); } /* taste-skill-ignore: hover-only lift, requested by the client */
     }
 
+    .lines .line { display: block; overflow: hidden; padding-block: 0.08em; margin-block: -0.08em; }
+    .lines [data-line] { display: block; }
+
     @media (prefers-reduced-motion: no-preference) {
+      /* The heading rises from behind its baseline, as on the main site; the rest follows. */
+      .js .lines [data-line] { transform: translateY(105%); animation: line-up 900ms var(--ease-out) forwards; animation-delay: calc(var(--i) * 110ms + 150ms); }
+      @keyframes line-up { to { transform: none; } }
       .js [data-rise] { opacity: 0; transform: translateY(18px); animation: rise 800ms var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 90ms + 150ms); }
       .js .gate-photo[data-rise] { transform: scale(0.985); }
       @keyframes rise { to { opacity: 1; transform: none; } }
       .frames img.is-on { animation: drift 9s linear both; }
       @keyframes drift { from { transform: scale(1.06); } to { transform: scale(1); } }
+      /* A wrong password: the field shakes its head once it has arrived. */
+      #password[aria-invalid="true"] { animation: shake 460ms cubic-bezier(0.36, 0.07, 0.19, 0.97) 1000ms both; }
+      @keyframes shake { 15%, 85% { transform: translateX(-2px); } 30%, 70% { transform: translateX(4px); } 45%, 55% { transform: translateX(-5px); } }
     }
 
     @media (max-width: 900px) {
@@ -143,7 +152,7 @@
 
   <main class="gate">
     <div class="gate-copy">
-      <h1 data-rise style="--i:1">Private preview</h1>
+      <h1 class="lines"><span class="line"><span data-line style="--i:1">Private preview</span></span></h1>
       <p class="gate-lede" data-rise style="--i:2">Phoenix Fire Labs builds Mockingbird, radio intelligence for wildfire incident command. Enter the password the founders sent you to see it.</p>
 
       <form method="POST" action="/api/login">
@@ -153,10 +162,10 @@
           <input type="password" id="password" name="password" autocomplete="current-password" required autofocus>
           <button type="submit">Enter</button>
         </div>
-        <p class="error" id="login-error" role="alert" hidden>That password didn’t work. Check it and try again.</p>
+        <p class="error" id="login-error" role="alert" hidden data-rise style="--i:5">That password didn’t work. Check it and try again.</p>
       </form>
 
-      <p class="ask" data-rise style="--i:5">No password yet? <a href="mailto:founders@phoenixfirelabs.com?subject=Mockingbird%20preview%20access">Ask the founders for access</a>.</p>
+      <p class="ask" data-rise style="--i:6">No password yet? <a href="mailto:founders@phoenixfirelabs.com?subject=Mockingbird%20preview%20access">Ask the founders for access</a>.</p>
     </div>
 
     <figure class="gate-photo" data-rise style="--i:2">
@@ -202,6 +211,7 @@
         i = (i + 1) % imgs.length;
         imgs[i].classList.add('is-on');
         caption.textContent = imgs[i].dataset.caption;
+        caption.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease-out' });
       };
       const run = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(next, 6500); };
       document.addEventListener('visibilitychange', () => (document.hidden ? clearInterval(timer) : run()));
