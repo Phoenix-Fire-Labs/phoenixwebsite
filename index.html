@@ -533,8 +533,8 @@
       .top nav a:not(:last-child) { display: none; }
       .brand img { height: 26px; }
       .intro-col { grid-column: 1 / -1; }
-      .board { height: 36rem; }
-      .board-cols { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) 11rem; }
+      .board { height: auto; }
+      .board-cols { grid-template-columns: 1fr; grid-template-rows: auto 11rem; }
       .board-col + .board-col { border-left: 0; border-top: 1px solid var(--ui-line); } /* taste-skill-ignore: inside a data-ui fragment or form field */
       .board-hint { order: 3; flex-basis: 100%; }
       .caps-list > div { grid-template-columns: 1fr; }
@@ -1215,18 +1215,20 @@
     if (band) {
       const imgs = [...band.querySelectorAll('img')];
       const caption = document.getElementById('band-caption');
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
       let i = 0, timer = 0;
       imgs[0].classList.add('is-on');
       const show = (n) => {
         imgs[i].classList.remove('is-on'); i = n; imgs[i].classList.add('is-on');
         caption.textContent = imgs[i].dataset.caption;
-        caption.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease-out' });
+        if (!motion.matches) caption.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease-out' });
       };
-      const run = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show((i + 1) % imgs.length), 6500); };
+      const run = () => { clearInterval(timer); if (!document.hidden && !motion.matches) timer = setInterval(() => show((i + 1) % imgs.length), 6500); };
+      motion.addEventListener('change', () => run());
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(([e]) => (e.isIntersecting ? run() : clearInterval(timer))).observe(band);
       }
-      document.addEventListener('visibilitychange', () => (document.hidden ? clearInterval(timer) : run()));
+      document.addEventListener('visibilitychange', () => run());
     }
 
     /* ---------- How it works: the statement nearest the middle of the screen sets the stage ---------- */
@@ -1268,7 +1270,17 @@
         states.forEach((s) => s.classList.add('is-play'));
       }
       // Measured on every scroll frame, so it holds when the page is scrolled fast or back and forth.
+      // A tab click scrolls smoothly across the steps between; ignore those frames until the scroll ends.
+      let scrollLock = 0;
+      let releaseTimer = 0;
+      const release = () => { scrollLock = 0; clearTimeout(releaseTimer); };
+      const lock = () => {
+        scrollLock = 1;
+        clearTimeout(releaseTimer);
+        releaseTimer = setTimeout(() => release(), 1600);
+      };
       const pick = () => {
+        if (scrollLock) return;
         const mid = innerHeight / 2;
         let best = steps[0], dist = Infinity;
         for (const s of steps) {
@@ -1284,10 +1296,14 @@
         ticking = true;
         requestAnimationFrame(() => { ticking = false; pick(); });
       }, { passive: true });
-      addEventListener('resize', pick);
+      addEventListener('resize', () => pick());
       pick();
       goButtons.forEach((b) => b.addEventListener('click', () => {
         setStep(b.dataset.go);
+        if (!reduce) {
+          lock();
+          addEventListener('scrollend', () => release(), { once: true });
+        }
         steps.find((s) => s.dataset.state === b.dataset.go).scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
       }));
     }
