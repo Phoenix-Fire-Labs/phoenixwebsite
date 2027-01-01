@@ -533,8 +533,8 @@
       .top nav a:not(:last-child) { display: none; }
       .brand img { height: 26px; }
       .intro-col { grid-column: 1 / -1; }
-      .board { height: 36rem; }
-      .board-cols { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) 11rem; }
+      .board { height: auto; }
+      .board-cols { grid-template-columns: 1fr; grid-template-rows: auto 11rem; }
       .board-col + .board-col { border-left: 0; border-top: 1px solid var(--ui-line); } /* taste-skill-ignore: inside a data-ui fragment or form field */
       .board-hint { order: 3; flex-basis: 100%; }
       .caps-list > div { grid-template-columns: 1fr; }
