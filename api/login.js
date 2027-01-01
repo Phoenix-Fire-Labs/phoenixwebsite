@@ -24,7 +24,7 @@ export default async function handler(request) {
   const submitted = String(form.get('password') || '');
   const redirectTo = safeRedirect(form.get('redirect'), request.url);
 
-  if (!timingSafeEqual(submitted, password)) {
+  if (!(await timingSafeEqual(submitted, password))) {
     const failUrl = new URL('/login.html', request.url);
     failUrl.searchParams.set('error', '1');
     failUrl.searchParams.set('redirect', redirectTo);
@@ -73,11 +73,18 @@ async function sign(value, secret) {
     .join('');
 }
 
-function timingSafeEqual(a, b) {
-  if (a.length !== b.length) return false;
+async function timingSafeEqual(a, b) {
+  // Hash both inputs so the XOR loop compares equal-length digests.
+  const encoder = new TextEncoder();
+  const [aDigest, bDigest] = await Promise.all([
+    crypto.subtle.digest('SHA-256', encoder.encode(a)),
+    crypto.subtle.digest('SHA-256', encoder.encode(b)),
+  ]);
+  const aBytes = new Uint8Array(aDigest);
+  const bBytes = new Uint8Array(bDigest);
   let mismatch = 0;
-  for (let i = 0; i < a.length; i++) {
-    mismatch |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  for (let i = 0; i < aBytes.length; i++) {
+    mismatch |= aBytes[i] ^ bBytes[i];
   }
   return mismatch === 0;
 }
