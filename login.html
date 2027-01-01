@@ -204,6 +204,7 @@
       // The photographs crossfade slowly, as on the main site; one still picture under reduced motion.
       const imgs = [...document.querySelectorAll('#frames img')];
       const caption = document.getElementById('frames-caption');
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
       let i = 0, timer = 0;
       imgs[0].classList.add('is-on');
       const next = () => {
@@ -211,10 +212,11 @@
         i = (i + 1) % imgs.length;
         imgs[i].classList.add('is-on');
         caption.textContent = imgs[i].dataset.caption;
-        caption.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease-out' });
+        if (!motion.matches) caption.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease-out' });
       };
-      const run = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(next, 6500); };
-      document.addEventListener('visibilitychange', () => (document.hidden ? clearInterval(timer) : run()));
+      const run = () => { clearInterval(timer); if (!document.hidden && !motion.matches) timer = setInterval(() => next(), 6500); };
+      motion.addEventListener('change', () => run());
+      document.addEventListener('visibilitychange', () => run());
       run();
     })();
   </script>

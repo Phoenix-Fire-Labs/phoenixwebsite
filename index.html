@@ -1215,18 +1215,20 @@
     if (band) {
       const imgs = [...band.querySelectorAll('img')];
       const caption = document.getElementById('band-caption');
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
       let i = 0, timer = 0;
       imgs[0].classList.add('is-on');
       const show = (n) => {
         imgs[i].classList.remove('is-on'); i = n; imgs[i].classList.add('is-on');
         caption.textContent = imgs[i].dataset.caption;
-        caption.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease-out' });
+        if (!motion.matches) caption.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease-out' });
       };
-      const run = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show((i + 1) % imgs.length), 6500); };
+      const run = () => { clearInterval(timer); if (!document.hidden && !motion.matches) timer = setInterval(() => show((i + 1) % imgs.length), 6500); };
+      motion.addEventListener('change', () => run());
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(([e]) => (e.isIntersecting ? run() : clearInterval(timer))).observe(band);
       }
-      document.addEventListener('visibilitychange', () => (document.hidden ? clearInterval(timer) : run()));
+      document.addEventListener('visibilitychange', () => run());
     }
 
     /* ---------- How it works: the statement nearest the middle of the screen sets the stage ---------- */
