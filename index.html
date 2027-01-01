@@ -1270,7 +1270,17 @@
         states.forEach((s) => s.classList.add('is-play'));
       }
       // Measured on every scroll frame, so it holds when the page is scrolled fast or back and forth.
+      // A tab click scrolls smoothly across the steps between; ignore those frames until the scroll ends.
+      let scrollLock = 0;
+      let releaseTimer = 0;
+      const release = () => { scrollLock = 0; clearTimeout(releaseTimer); };
+      const lock = () => {
+        scrollLock = 1;
+        clearTimeout(releaseTimer);
+        releaseTimer = setTimeout(() => release(), 1600);
+      };
       const pick = () => {
+        if (scrollLock) return;
         const mid = innerHeight / 2;
         let best = steps[0], dist = Infinity;
         for (const s of steps) {
@@ -1286,10 +1296,14 @@
         ticking = true;
         requestAnimationFrame(() => { ticking = false; pick(); });
       }, { passive: true });
-      addEventListener('resize', pick);
+      addEventListener('resize', () => pick());
       pick();
       goButtons.forEach((b) => b.addEventListener('click', () => {
         setStep(b.dataset.go);
+        if (!reduce) {
+          lock();
+          addEventListener('scrollend', () => release(), { once: true });
+        }
         steps.find((s) => s.dataset.state === b.dataset.go).scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
       }));
     }
