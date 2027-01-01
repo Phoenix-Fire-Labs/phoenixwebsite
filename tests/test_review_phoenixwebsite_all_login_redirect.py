@@ -51,6 +51,7 @@ class LoginRedirectTest(unittest.TestCase):
         cases = [
             {'password': 'correct horse battery staple', 'redirect': '/\\evil.example'},
             {'password': 'correct horse battery staple', 'redirect': '//evil.example'},
+            {'password': 'correct horse battery staple', 'redirect': '/a/..//evil.example'},
             {'password': 'correct horse battery staple', 'redirect': 'https://evil.example/'},
         ]
         for result in run_login(cases):
@@ -67,6 +68,7 @@ class LoginRedirectTest(unittest.TestCase):
     def test_failed_login_preserves_safe_redirect(self):
         result = run_login([{'password': 'wrong', 'redirect': '/how?x=1'}])[0]
         location = urlparse(result['location'])
+        self.assertEqual(location.netloc, 'phoenix.test')
         self.assertEqual(parse_qs(location.query).get('redirect'), ['/how?x=1'])
 
 

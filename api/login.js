@@ -53,6 +53,9 @@ function safeRedirect(value, requestUrl) {
     const baseUrl = new URL(requestUrl);
     const resolvedUrl = new URL(value, baseUrl);
     if (resolvedUrl.origin !== baseUrl.origin) return '/';
+    // A pathname starting with // becomes protocol-relative when resolved
+    // again for the redirect Location.
+    if (resolvedUrl.pathname.startsWith('//')) return '/';
     return resolvedUrl.pathname + resolvedUrl.search + resolvedUrl.hash;
   } catch {
     return '/';

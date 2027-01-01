@@ -1216,17 +1216,23 @@
       const imgs = [...band.querySelectorAll('img')];
       const caption = document.getElementById('band-caption');
       const motion = matchMedia('(prefers-reduced-motion: reduce)');
-      let i = 0, timer = 0;
+      let i = 0, timer = 0, inView = false;
       imgs[0].classList.add('is-on');
       const show = (n) => {
         imgs[i].classList.remove('is-on'); i = n; imgs[i].classList.add('is-on');
         caption.textContent = imgs[i].dataset.caption;
         if (!motion.matches) caption.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease-out' });
       };
-      const run = () => { clearInterval(timer); if (!document.hidden && !motion.matches) timer = setInterval(() => show((i + 1) % imgs.length), 6500); };
+      const run = () => { clearInterval(timer); if (inView && !document.hidden && !motion.matches) timer = setInterval(() => show((i + 1) % imgs.length), 6500); };
       motion.addEventListener('change', () => run());
       if ('IntersectionObserver' in window) {
-        new IntersectionObserver(([e]) => (e.isIntersecting ? run() : clearInterval(timer))).observe(band);
+        new IntersectionObserver(([e]) => {
+          inView = e.isIntersecting;
+          if (inView) run(); else clearInterval(timer);
+        }).observe(band);
+      } else {
+        inView = true;
+        run();
       }
       document.addEventListener('visibilitychange', () => run());
     }
@@ -1273,7 +1279,11 @@
       // A tab click scrolls smoothly across the steps between; ignore those frames until the scroll ends.
       let scrollLock = 0;
       let releaseTimer = 0;
-      const release = () => { scrollLock = 0; clearTimeout(releaseTimer); };
+      const release = () => {
+        scrollLock = 0;
+        clearTimeout(releaseTimer);
+        pick();
+      };
       const lock = () => {
         scrollLock = 1;
         clearTimeout(releaseTimer);
