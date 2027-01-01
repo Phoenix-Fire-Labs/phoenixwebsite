@@ -185,7 +185,7 @@
     (() => {
       const params = new URLSearchParams(location.search);
       const redirect = params.get('redirect');
-      if (redirect && redirect.startsWith('/') && !redirect.startsWith('//')) {
+      if (redirect && redirect.startsWith('/') && !redirect.startsWith('//') && !redirect.includes('\\')) {
         try {
           const url = new URL(redirect, location.origin);
           if (url.origin === location.origin) document.getElementById('redirect-field').value = url.pathname + url.search + url.hash;

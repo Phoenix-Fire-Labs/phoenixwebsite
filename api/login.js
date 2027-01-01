@@ -45,11 +45,18 @@ export default async function handler(request) {
   return response;
 }
 
-function safeRedirect(value) {
-  if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//') || value.includes('://')) {
+function safeRedirect(value, requestUrl) {
+  if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//')) {
     return '/';
   }
-  return value;
+  try {
+    const baseUrl = new URL(requestUrl);
+    const resolvedUrl = new URL(value, baseUrl);
+    if (resolvedUrl.origin !== baseUrl.origin) return '/';
+    return resolvedUrl.pathname + resolvedUrl.search + resolvedUrl.hash;
+  } catch {
+    return '/';
+  }
 }
 
 async function sign(value, secret) {
