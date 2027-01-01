@@ -1279,7 +1279,11 @@
       // A tab click scrolls smoothly across the steps between; ignore those frames until the scroll ends.
       let scrollLock = 0;
       let releaseTimer = 0;
-      const release = () => { scrollLock = 0; clearTimeout(releaseTimer); };
+      const release = () => {
+        scrollLock = 0;
+        clearTimeout(releaseTimer);
+        pick();
+      };
       const lock = () => {
         scrollLock = 1;
         clearTimeout(releaseTimer);
