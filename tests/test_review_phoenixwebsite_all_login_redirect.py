@@ -51,6 +51,7 @@ class LoginRedirectTest(unittest.TestCase):
         cases = [
             {'password': 'correct horse battery staple', 'redirect': '/\\evil.example'},
             {'password': 'correct horse battery staple', 'redirect': '//evil.example'},
+            {'password': 'correct horse battery staple', 'redirect': '/a/..//evil.example'},
             {'password': 'correct horse battery staple', 'redirect': 'https://evil.example/'},
         ]
         for result in run_login(cases):
